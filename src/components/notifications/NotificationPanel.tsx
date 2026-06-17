@@ -139,7 +139,7 @@ export function NotificationPanel({
           <div className="text-[21px] font-extrabold tracking-[-0.02em]">Notifications</div>
           <div className="flex items-center gap-2.5">
             <button
-              className={`bg-none border-none font-[Manrope] text-[13px] font-bold text-[#4A5C63] cursor-pointer p-0 hover:underline ${
+              className={`bg-transparent border-none font-[Manrope] text-[13px] font-bold text-[#4A5C63] cursor-pointer p-0 hover:underline ${
                 counts.unread === 0 ? 'text-[#9B9590] cursor-not-allowed no-underline hover:no-underline' : ''
               }`}
               onClick={onMarkAllRead}
@@ -166,7 +166,7 @@ export function NotificationPanel({
             return (
               <button
                 key={tab}
-                className={`relative bg-none border-none font-[Manrope] text-sm font-semibold cursor-pointer pb-3 flex items-center gap-[7px] transition-colors ${
+                className={`relative bg-transparent border-none font-[Manrope] text-sm font-semibold cursor-pointer pb-3 flex items-center gap-[7px] transition-colors ${
                   isActive ? 'text-[#1E1E1E]' : 'text-[#6B6560] hover:text-[#1E1E1E]'
                 } ${isActive ? 'after:content-[""] after:absolute after:left-0 after:right-0 after:-bottom-px after:h-[3px] after:bg-[#77858B] after:rounded-sm' : ''}`}
                 onClick={() => onSetTab(tab)}
@@ -194,23 +194,23 @@ export function NotificationPanel({
           <>
             <div className="flex items-center gap-3.5">
               <span className="text-[13px] font-bold text-[#4A5C63]">{selCount} selected</span>
-              <button className="bg-none border-none font-[Manrope] text-[13px] font-bold text-[#4A5C63] cursor-pointer inline-flex items-center gap-1.5" onClick={onBulkRead}>
+              <button className="bg-transparent border-none font-[Manrope] text-[13px] font-bold text-[#4A5C63] cursor-pointer inline-flex items-center gap-1.5" onClick={onBulkRead}>
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><polyline points="20 6 9 17 4 12" /></svg>
                 Mark read
               </button>
-              <button className="bg-none border-none font-[Manrope] text-[13px] font-bold text-[#D40000] cursor-pointer inline-flex items-center gap-1.5" onClick={onBulkTrash}>
+              <button className="bg-transparent border-none font-[Manrope] text-[13px] font-bold text-[#D40000] cursor-pointer inline-flex items-center gap-1.5" onClick={onBulkTrash}>
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><polyline points="3 6 5 6 21 6" /><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2" /></svg>
                 Trash
               </button>
             </div>
-            <button className="bg-none border-none font-[Manrope] text-[13px] font-bold text-[#9B9590] cursor-pointer" onClick={onClearSelection}>
+            <button className="bg-transparent border-none font-[Manrope] text-[13px] font-bold text-[#9B9590] cursor-pointer" onClick={onClearSelection}>
               Clear
             </button>
           </>
         ) : activeTab === 'trash' ? (
           <>
             <span className="text-sm font-semibold text-[#9B9590]">Trashed notifications</span>
-            <button className="bg-none border-none font-[Manrope] text-[13px] font-bold text-[#D40000] cursor-pointer inline-flex items-center gap-1.5" onClick={onEmptyTrash}>
+            <button className="bg-transparent border-none font-[Manrope] text-[13px] font-bold text-[#D40000] cursor-pointer inline-flex items-center gap-1.5" onClick={onEmptyTrash}>
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><polyline points="3 6 5 6 21 6" /><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2" /></svg>
               Empty trash
             </button>
@@ -238,7 +238,7 @@ export function NotificationPanel({
             </div>
             <div className="relative" ref={typeFilterRef}>
               <button
-                className="flex items-center gap-1.5 bg-none border-none font-[Manrope] text-sm cursor-pointer text-[#59585A]"
+                className="flex items-center gap-1.5 bg-transparent border-none font-[Manrope] text-sm cursor-pointer text-[#59585A]"
                 onClick={handleTriggerClick}
               >
                 Type: <b className="text-[#4A5C63] font-bold">{TYPE_LABELS[typeFilter]}</b>
@@ -305,7 +305,7 @@ export function NotificationPanel({
       <div className="py-3 px-[22px] border-t border-[#DDD9D2] flex items-center justify-between">
         <span className="text-[11px] text-[#9B9590]">Cleared automatically after 30 days</span>
         <button
-          className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#4A5C63] bg-none border-none cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#4A5C63] bg-transparent border-none cursor-pointer"
           onClick={() => alert('Notification settings (demo)')}
         >
           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -396,7 +396,7 @@ function NotificationRow({
         <span className="text-xs text-[#9B9590] whitespace-nowrap">{n.time}</span>
         {isTrash ? (
           <button
-            className="bg-none border-none cursor-pointer text-[#4A5C63] p-1 rounded-md flex"
+            className="bg-transparent border-none cursor-pointer text-[#4A5C63] p-1 rounded-md flex"
             title="Restore"
             onClick={(e) => { e.stopPropagation(); onRestore(n.id); }}
           >
@@ -407,7 +407,7 @@ function NotificationRow({
           </button>
         ) : (
           <button
-            className="bg-none border-none cursor-pointer p-1 rounded-md flex opacity-0 transition-all duration-[120ms] text-[#9B9590] group-hover:opacity-100 hover:text-[#D40000] hover:bg-[#FDECEC]"
+            className="bg-transparent border-none cursor-pointer p-1 rounded-md flex opacity-0 transition-all duration-[120ms] text-[#9B9590] group-hover:opacity-100 hover:text-[#D40000] hover:bg-[#FDECEC]"
             title="Move to trash"
             onClick={(e) => { e.stopPropagation(); onTrash(n.id); }}
           >
